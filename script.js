@@ -208,7 +208,3 @@ document.querySelector('.confirm-attendance-btn').addEventListener('click', () =
     document.getElementById('rsvp-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
 });
 
-// Chức năng gọi điện
-document.querySelector('.call-btn').addEventListener('click', () => {
-    window.location.href = 'tel:+84862355204';
-});
