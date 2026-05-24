@@ -1,0 +1,437 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #ffeef8 0%, #ffe8f5 50%, #ffd9f0 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff6b9d 0%, #c94b7d 100%);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+    z-index: 1000;
+    transition: transform 0.3s ease;
+}
+
+.music-btn:hover {
+    transform: scale(1.1);
+}
+
+.music-icon {
+    font-size: 24px;
+    display: block;
+}
+
+.music-btn.playing .music-icon {
+    animation: musicPulse 1s linear infinite;
+}
+
+@keyframes musicPulse {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.15) rotate(10deg); }
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Thiệp mời trang bìa */
+.invitation-card {
+    background: linear-gradient(135deg, #ffc4e1 0%, #ffb3d9 100%);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    position: relative;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.invitation-card.opening {
+    transform: scale(0.3) translateY(-100px);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Trang trí nổi */
+.decorations {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.ghost, .lollipop, .star {
+    position: absolute;
+    font-size: 30px;
+    animation: floatElement 3s ease-in-out infinite;
+}
+
+.ghost-1 { top: 10px; left: 20px; animation-delay: 0s; }
+.ghost-2 { top: 10px; right: 20px; animation-delay: 1s; }
+.lollipop-1 { top: 60px; left: 10px; animation-delay: 0.5s; }
+.lollipop-2 { top: 60px; right: 10px; animation-delay: 1.5s; }
+.star-1 { top: 150px; left: 30px; animation-delay: 0.8s; }
+.star-2 { top: 150px; right: 30px; animation-delay: 1.2s; }
+
+@keyframes floatElement {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 48px;
+    text-align: center;
+    color: #8b4573;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    color: #6b3463;
+    line-height: 1.3;
+}
+
+.yearbook-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 18px;
+    text-align: center;
+    color: #8b4573;
+    margin-bottom: 20px;
+}
+
+.photo-frame {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin: 20px auto;
+    width: fit-content;
+    transform: rotate(-2deg);
+}
+
+.guest-photo {
+    width: 200px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 5px;
+    display: block;
+}
+
+.photo-label {
+    text-align: center;
+    font-weight: 600;
+    color: #6b3463;
+    margin-top: 8px;
+    font-size: 18px;
+}
+
+.event-details {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.invitation-label {
+    font-family: 'Dancing Script', cursive;
+    font-size: 20px;
+    color: #8b4573;
+}
+
+.date-box {
+    background: white;
+    padding: 12px 25px;
+    border-radius: 15px;
+    display: inline-block;
+    margin: 10px 0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.month { font-size: 16px; color: #6b3463; }
+.day { font-size: 46px; font-weight: 700; color: #ff6b9d; line-height: 1; }
+.day-of-week { font-size: 14px; color: #6b3463; }
+.time { font-size: 20px; color: #6b3463; font-weight: 600; }
+
+.quote {
+    font-family: 'Dancing Script', cursive;
+    font-size: 17px;
+    text-align: center;
+    color: #6b3463;
+    margin: 20px 0;
+}
+
+/* CSS TỐI ƯU LOẠT ẢNH CHẠY LIÊN TỤC KHÔNG ĐƠ */
+.film-strip {
+    background: #1a1a1a;
+    padding: 12px 0;
+    margin: 20px -30px;
+    overflow: hidden;
+    position: relative;
+    border-top: 4px dashed #ffffff;
+    border-bottom: 4px dashed #ffffff;
+}
+
+.film-track {
+    display: flex;
+    width: calc(125px * 10); /* Tổng chiều rộng bao gồm cả ảnh bản sao */
+    animation: continuousScroll 18s linear infinite;
+}
+
+.film-track img {
+    width: 105px;
+    height: 105px;
+    object-fit: cover;
+    margin: 0 10px;
+    border-radius: 6px;
+    border: 2px solid #fff;
+    flex-shrink: 0;
+}
+
+@keyframes continuousScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-125px * 5)); } /* Chạy hết 5 ảnh đầu lập tức lặp lại */
+}
+
+.open-btn {
+    display: block;
+    margin: 25px auto 0;
+    padding: 14px 40px;
+    background: linear-gradient(135deg, #ff6b9d 0%, #c94b7d 100%);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(255, 107, 157, 0.4);
+}
+
+/* NỘI DUNG TRANG THỨ 2 - CHỈ BAY XUỐNG 1 LẦN RỒI THÔI */
+.invitation-content {
+    display: none;
+    opacity: 0;
+}
+
+.invitation-content.show {
+    display: block;
+    animation: slideDownOnce 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes slideDownOnce {
+    0% {
+        opacity: 0;
+        transform: translateY(-80px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content-wrapper {
+    background: linear-gradient(135deg, #ffc4e1 0%, #ffb3d9 100%);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.decorations-inner {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.lollipop-3, .lollipop-4, .ice-cream-1, .ice-cream-2, .heart-1, .heart-2 {
+    position: absolute;
+    font-size: 28px;
+}
+
+.lollipop-3 { top: 20px; left: 20px; }
+.lollipop-4 { top: 20px; right: 20px; }
+.ice-cream-1 { top: 120px; left: 15px; }
+.ice-cream-2 { top: 120px; right: 15px; }
+.heart-1 { bottom: 200px; left: 20px; }
+.heart-2 { bottom: 200px; right: 20px; }
+
+.section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, #8b4573 0%, #6b3463 100%);
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.confirm-btn-wrapper {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.confirm-attendance-btn {
+    background: linear-gradient(135deg, #8b4573 0%, #6b3463 100%);
+    color: white;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.location-section, .rsvp-section {
+    margin-bottom: 25px;
+}
+
+.map-container, .rsvp-form {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+.location-name {
+    text-align: center;
+    margin-top: 10px;
+    font-weight: 600;
+    color: #6b3463;
+    font-size: 15px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group input[type="text"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #ffc4e1;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+}
+
+.form-group input[type="text"]:focus {
+    border-color: #ff6b9d;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #ff6b9d;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #ff6b9d 0%, #c94b7d 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.contact-section {
+    text-align: center;
+}
+
+.call-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.phone-icon {
+    display: inline-block;
+    animation: phoneRing 1s ease-in-out infinite;
+}
+
+@keyframes phoneRing {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1) rotate(10deg); }
+}
+
+.footer-character {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.cute-character {
+    width: 75px;
+    height: 75px;
+}
+
+/* Popup thông báo */
+.success-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: white;
+    padding: 25px 35px;
+    border-radius: 15px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+    text-align: center;
+    z-index: 10000;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.success-message.show {
+    transform: translate(-50%, -50%) scale(1);
+}
